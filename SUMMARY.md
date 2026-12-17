@@ -126,9 +126,17 @@
 
 ## Block Explorers
 
+```yaml
+hidden: true
+```
+
 * [Cronos Explorer](https://explorer.cronos.com)
 
 ## CRONOS CHAIN PROTOCOL
+
+```yaml
+hidden: true
+```
 
 * [Chain ID and Address Format](cronos-chain-protocol/chain-id.md)
 * [Cronos General FAQ](cronos-chain-protocol/cronos-general-faq.md)
@@ -146,6 +154,10 @@
 * [Common IBC Commands](cronos-chain-protocol/common-ibc-commands.md)
 
 ## Cronos X402 Facilitator
+
+```yaml
+hidden: true
+```
 
 * [Introduction](cronos-x402-facilitator/introduction.md)
 * [How It Works](cronos-x402-facilitator/how-it-works.md)
@@ -168,5 +180,9 @@
 * [📖 Rules & Code of Conduct](ambassadors/rules-and-code-of-conduct.md)
 
 ## Brand Kit
+
+```yaml
+hidden: true
+```
 
 * [Brand Kit](brand-kit/brand-kit.md)
