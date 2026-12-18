@@ -15,7 +15,6 @@ Hardhat 3 is the recommended toolchain for new Cronos projects. It uses `Hardhat
 * Node.js 22.13.0 or later
 * A wallet private key: With a small amount of CRO to pay for gas fees. (For testnet TCRO, use the faucet at[ https://faucet.cronos.com/](https://faucet.cronos.com/).)
 * An RPC endpoint: See details [here](../../introduction/introduction.md).
-* A Cronos Explorer API key, see how to obtain it [here](../block-explorer-and-api-keys.md#creating-account-and-getting-api-key-cronos-explorer).
 
 ### Step 1. Create and initialize the project
 
@@ -147,8 +146,6 @@ In your `hardhat.config.ts` add:
 ```typescript
 import hardhatVerify from "@nomicfoundation/hardhat-verify";
 
-const networkArg = process.argv[process.argv.indexOf('--network') + 1] ?? 'hardhat';
-
 export default defineConfig({
   plugins: [...,hardhatVerify,],
   ...
@@ -156,33 +153,30 @@ export default defineConfig({
     25: {
       name: "cronos",
       blockExplorers: {
-        etherscan: {
+        blockscout: {
           name: "Cronos Explorer",
-          url: "https://explorer.cronos.com",
-          apiUrl:
-            "https://explorer-api.cronos.org/mainnet/api/v2",
+          url: "https://blockscout.cronos.com",
+          apiUrl: "https://blockscout.cronos.com/api",
         },
       },
     },
     338: {
       name: "cronosTestnet",
       blockExplorers: {
-        etherscan: {
+        blockscout: {
           name: "Cronos Explorer Testnet",
-          url: "https://explorer.cronos.com/testnet",
-          apiUrl:
-            "https://explorer-api.cronos.org/testnet/api/v2",
+          url: "https://cronos-testnet.blockscout.com",
+          apiUrl: "https://cronos-testnet.blockscout.com/api",
         },
       },
     },
   },
   verify: {
+    blockscout: {
+      enabled: true,
+    },
     etherscan: {
-      apiKey: networkArg === "cronos"
-        ? <your-cronos-mainnet-api-key> ?? ""
-        : networkArg === "cronosTestnet"
-          ? <your-cronos-testnet-api-key> ?? ""
-          : "",
+      enabled: false,
     },
   },
 });
@@ -195,17 +189,20 @@ In your terminal:
 npx hardhat verify --network cronosTestnet <ADDRESS>
 ```
 
-This command will verify the contract in both Cronos Explorer and Sourcify, to verify it only in Cronos Explorer:
+This command will verify the contract on both the Cronos Explorer (Blockscout) and Sourcify. To verify it only on the Cronos Explorer:
 
 ```bash
-npx hardhat verify etherscan --network cronosTestnet <ADDRESS>
+npx hardhat verify blockscout --network cronosTestnet <ADDRESS>
 ```
 
-Or add below config to `hardhat.config.ts` :
+Or turn Sourcify off in `hardhat.config.ts`:
 
 ```typescript
 verify: {
   blockscout: {
+    enabled: true,
+  },
+  etherscan: {
     enabled: false,
   },
   sourcify: {
@@ -213,6 +210,8 @@ verify: {
   },
 },
 ```
+
+No API key is needed to verify on Blockscout.
 
 Alternatively, you can deploy and verify the contract in a single command:
 

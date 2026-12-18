@@ -20,9 +20,8 @@ cp .env.example .env
 Fill in `.env`:
 
 - `PRIVATE_KEY` - private key of the deployment wallet (needs CRO for gas).
-- `CRONOS_EXPLORER_MAINNET_API_KEY` / `CRONOS_EXPLORER_TESTNET_API_KEY` - explorer API keys for verification.
 
-See the [Cronos Explorer API documentation](https://docs.cronos.com/block-explorers/block-explorer-and-api-keys) for how to get an API key.
+No explorer API key is needed: contracts are verified on the [Cronos Explorer (Blockscout)](https://blockscout.cronos.com), which does not require one.
 
 ## Build and test
 
@@ -45,7 +44,7 @@ Swap `cronosTestnet` for `cronos` to deploy to mainnet.
 
 ## Verify
 
-The Cronos Explorer API expects the API key inside the URL, which is already wired up in `hardhat.config.ts`. Pass the constructor arguments through the matching argument file:
+The Cronos Explorer (Blockscout) endpoints are already wired up in `hardhat.config.ts`. Pass the constructor arguments through the matching argument file:
 
 ```bash
 npx hardhat verify --network cronosTestnet <ADDRESS> --constructor-args deploy-verification-arguments-erc20.js
@@ -53,4 +52,4 @@ npx hardhat verify --network cronosTestnet <ADDRESS>
 npx hardhat verify --network cronosTestnet <ADDRESS> --constructor-args "https://example.com/api/token/{id}.json"
 ```
 
-Once done, the contract shows as verified on the [Cronos Explorer](https://explorer.cronos.com).
+Once done, the contract shows as verified on the [Cronos Explorer](https://blockscout.cronos.com).

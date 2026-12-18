@@ -54,7 +54,7 @@ First, you will need to connect your MetaMask wallet to the Cronos network:
 - **New RPC URL:**`https://evm.cronos.com`;
 - **Chain ID: 25**
 - **Symbol:**`CRO`
-- **Block explorer URL:**`https://explorer.cronos.com/`
+- **Block explorer URL:**`https://blockscout.cronos.com/`
 {% endtab %}
 
 {% tab title="Testnet" %}
@@ -62,7 +62,7 @@ First, you will need to connect your MetaMask wallet to the Cronos network:
 * **New RPC URL:** `https://evm-t3.cronos.com`
 * **Chain ID:**`338`
 * **Symbol**:`tCRO`
-* **Block explorer URL:** `https://explorer.cronos.com/testnet`
+* **Block explorer URL:** `https://cronos-testnet.blockscout.com`
 {% endtab %}
 {% endtabs %}
 

@@ -53,7 +53,7 @@ You can refer to [Downloading and installing Node.js and npm](https://docs.npmjs
 
 ### Sufficient funds on deployer address
 
-You can access to [faucet](https://faucet.cronos.com/) to obtain testnet TCRO and [explorer](https://explorer.cronos.com/testnet) to view the address details.
+You can access to [faucet](https://faucet.cronos.com/) to obtain testnet TCRO and [explorer](https://cronos-testnet.blockscout.com) to view the address details.
 
 ### Git clone `smart-contract-example`
 

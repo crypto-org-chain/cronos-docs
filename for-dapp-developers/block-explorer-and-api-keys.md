@@ -4,56 +4,97 @@
 
 {% tabs %}
 {% tab title="Cronos Mainnet" %}
-* **Cronos Explorer:** [https://explorer.cronos.com/](https://explorer.cronos.com/)
+* **Cronos Explorer (Blockscout):** [https://blockscout.cronos.com/](https://blockscout.cronos.com/)
 {% endtab %}
 
 {% tab title="Testnet" %}
-* **Cronos Testnet Explorer:** [https://explorer.cronos.com/testnet](https://explorer.cronos.com/testnet)
+* **Cronos Testnet Explorer (Blockscout):** [https://cronos-testnet.blockscout.com/](https://cronos-testnet.blockscout.com/)
 {% endtab %}
 {% endtabs %}
 
-Cronos Explorer is the reference transaction and block explorer on Cronos `https://explorer.cronos.com`
+[Blockscout](https://www.blockscout.com/) is the official block explorer for Cronos EVM. Use it to browse blocks, transactions, addresses and tokens, look up Cronos ID names, and verify smart contracts.
 
-### Creating Account and Getting API Key **Cronos Explorer**
+{% hint style="warning" %}
+**The previous Cronos Explorer (`explorer.cronos.com`) will be sunset by the end of January 2027.** Blockscout will then be the official explorer for Cronos EVM. Before then:
 
-The Cronos Explorer Developer APIs are designed to provide accessible and consistent Cronos data to the Cronos community.
+* **API migration:** if your project uses the previous Cronos Explorer API (`explorer-api.cronos.org`), switch to the Blockscout API below.
+* **Contract verification:** check that your contracts show as verified on Blockscout. If any don't, [verify them directly on Blockscout](contract-verification.md).
+* **Links:** update any links to `explorer.cronos.com` in your dApp, docs and socials to Blockscout.
+* **Data:** if you rely on data or exports from the previous explorer (e.g. CSV transaction history), save a copy before it is sunset.
+{% endhint %}
 
-As a means to provide equitable access to blockchain data, we've developed the Cronos Developer APIs to empower developers with direct access to Cronos's blockchain data and services via `GET/POST` requests.
+### Explorer APIs
 
-### 1. Register an Account <a href="#id-1-register-an-account" id="id-1-register-an-account"></a>
+The main base URL for the Cronos Explorer API is the Blockscout **REST API**:
 
-Head over to the [**Account Registration**](https://explorer.cronos.com/register) page and provide email and password for your account.
+* Mainnet: `https://blockscout.cronos.com/api/v2`
+* Testnet: `https://cronos-testnet.blockscout.com/api/v2`
 
-<figure><img src="../.gitbook/assets/Screenshot 2026-08-25 at 3.13.01 PM.png" alt=""><figcaption></figcaption></figure>
+Blockscout also offers an **Etherscan-compatible API**, used for contract verification (Hardhat, Foundry) and for Etherscan-style queries:
 
-### 2. Verify Your Email <a href="#id-2-verify-your-email" id="id-2-verify-your-email"></a>
+* Mainnet: `https://blockscout.cronos.com/api`
+* Testnet: `https://cronos-testnet.blockscout.com/api`
 
-A verification code will be sent to your email address to verify your sign up request. Fill in on the verification page for completing your registration
+Every Etherscan-compatible request needs `module` and `action` parameters. Opening the base URL on its own returns an error.
 
-<figure><img src="../.gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure>
+- Example: get the balance of an address (Etherscan-compatible API)
 
-### 3. Exploring Your Account <a href="#id-3-exploring-your-account" id="id-3-exploring-your-account"></a>
-
-Upon signing in, you will have access to your account dashboard where you can make full use of Cronos explorer's features such as viewing API keys and viewing submitted contract verification status.
-
-<figure><img src="../.gitbook/assets/image (3).png" alt="" width="563"><figcaption></figcaption></figure>
-
-### 4. Getting an Default API Key <a href="#id-4-getting-an-default-api-key" id="id-4-getting-an-default-api-key"></a>
-
-From your Account Dashboard, click on label **My API Keys**. From there, you may view your API Keys. By Default, each Cronos Explorer account will assign a default API Key on registration completed.
-
-<figure><img src="../.gitbook/assets/image (4).png" alt="" width="563"><figcaption></figcaption></figure>
-
-### 5. Using APIs <a href="#id-5-using-apis" id="id-5-using-apis"></a>
-
-Once you have obtained your API key, you can fetch data from the provided endpoints.
-
-_Example:_
-
+```bash
+curl 'https://blockscout.cronos.com/api?module=account&action=balance&address={address}'
 ```
-  curl --request GET 'https://explorer-api.cronos.org/mainnet/api/v1/{module}/{action}?apikey={your_apikey}
+
+- Example: get a token's details (REST API)
+
+```bash
+curl 'https://blockscout.cronos.com/api/v2/tokens/{token_address}'
 ```
+
+Because the Etherscan-compatible API follows the same `module` / `action` format as the previous Cronos Explorer API, most integrations only need the base URL changed.
+
+### API Keys and Rate Limits
+
+No API key is needed to use the Cronos Explorer API, including for contract verification.
+
+Requests without an API key are rate limited per IP address, currently to **10 requests per second**. Each response includes `x-ratelimit-limit` and `x-ratelimit-remaining` headers so you can see how much headroom is left, and requests over the limit get a `429 Too Many Requests` response. For higher request volumes, use an API key (see below). See Blockscout's [API rate limits](https://docs.blockscout.com/rate-limits) for plans and per-endpoint credit costs.
+
+#### Getting a Blockscout API key (optional)
+
+An API key gives you higher rate limits. Keys are used with the Blockscout Multichain API (`api.blockscout.com`), which serves Cronos and other EVM chains through one endpoint.
+
+1. Go to the [Blockscout Developer Portal](https://dev.blockscout.com/) and click **Get started**.
+
+<figure><img src="../.gitbook/assets/blockscout-api-key-1-devportal.png" alt="Blockscout Developer Portal home page"><figcaption></figcaption></figure>
+
+2. Log in with your email, Google or GitHub account, or click **Sign up** to create an account.
+
+<figure><img src="../.gitbook/assets/blockscout-api-key-2-login.png" alt="Blockscout login page"><figcaption></figcaption></figure>
+
+3. On the **Dashboard**, click **Create API key**. The dashboard also shows your plan, credit usage and API call history.
+
+<figure><img src="../.gitbook/assets/blockscout-api-key-3-dashboard.png" alt="Blockscout Developer Portal dashboard"><figcaption></figcaption></figure>
+
+4. Read and accept the Blockscout API Terms & Conditions.
+
+<figure><img src="../.gitbook/assets/blockscout-api-key-4-terms.png" alt="Blockscout API Terms and Conditions dialog"><figcaption></figcaption></figure>
+
+5. Enter an application name for the key, optionally set an expiration date, and click **Generate API key**.
+
+<figure><img src="../.gitbook/assets/blockscout-api-key-5-new-key.png" alt="New API key dialog"><figcaption></figcaption></figure>
+
+6. Copy the key and store it somewhere safe. It is only shown once, so copy it before closing the dialog.
+
+<figure><img src="../.gitbook/assets/blockscout-api-key-6-copy-key.png" alt="Copy the new API key"><figcaption></figcaption></figure>
+
+Pass the key as the `apikey` parameter, using Cronos's chain ID (`25`) in the URL:
+
+```bash
+curl 'https://api.blockscout.com/25/api/v2/addresses/{address}/transactions?apikey={api-key}'
+```
+
+{% hint style="info" %}
+The 300 / 500 requests per minute limits described in the [FAQ](../cronos-chain-protocol/cronos-general-faq.md) apply to the public JSON-RPC endpoints (`evm.cronos.com` / `evm-t3.cronos.com`), not to the explorer API.
+{% endhint %}
 
 ### API Documentation
 
-Please visit [https://explorer-api-doc.cronos.org/mainnet/](https://explorer-api-doc.cronos.org/mainnet/) for API documentation.
+See the [Blockscout API documentation](https://docs.blockscout.com/devs/apis) for the full list of endpoints.

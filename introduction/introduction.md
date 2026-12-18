@@ -51,29 +51,29 @@ For example, our testnet Chain ID is `cronostestnet_338-3`.
 
 * Chain ID: `25`
 * JSON RPC API: [https://evm.cronos.com](https://evm.cronos.com)
-* Block explorer: [https://explorer.cronos.com/](https://explorer.cronos.com/)
+* Block explorer: [https://blockscout.cronos.com/](https://blockscout.cronos.com/)
 * Native token symbol: `CRO`
 
 ### Cronos EVM Testnet Specs
 
 * Chain ID: `338`
 * JSON RPC API: [https://evm-t3.cronos.com/](https://evm-t3.cronos.com/)
-* Block explorer: [https://explorer.cronos.com/testnet](https://explorer.cronos.com/testnet)
+* Block explorer: [https://cronos-testnet.blockscout.com](https://cronos-testnet.blockscout.com)
 * Native token symbol: `tCRO`
 
 ### Block Explorers
 
 {% tabs %}
 {% tab title="Cronos Mainnet" %}
-* **Cronos Explorer:** [https://explorer.cronos.com/](https://explorer.cronos.com/)
+* **Cronos Explorer:** [https://blockscout.cronos.com/](https://blockscout.cronos.com/)
 {% endtab %}
 
 {% tab title="Testnet" %}
-* **Cronos Testnet Explorer:** [https://explorer.cronos.com/testnet](https://explorer.cronos.com/testnet)
+* **Cronos Testnet Explorer:** [https://cronos-testnet.blockscout.com](https://cronos-testnet.blockscout.com)
 {% endtab %}
 {% endtabs %}
 
-Cronos Explorer is the reference transaction and block explorer on Cronos `https://explorer.cronos.com`
+Cronos Explorer is the reference transaction and block explorer on Cronos `https://blockscout.cronos.com`
 
 ### Free RPC URLs for Cronos
 
@@ -102,7 +102,7 @@ If you are sending large numbers of transactions from your backend, consider set
 * **EVM HTTP JSON RPC (Web3 compatible)**
   * [https://evm.cronos.com/](https://evm.cronos.com/)
 * **Block explorer**
-  * [https://explorer.cronos.com/](https://explorer.cronos.com/)
+  * [https://blockscout.cronos.com/](https://blockscout.cronos.com/)
 * **Tendermint RPC**
   * [https://rpc.cronos.com/](https://rpc.cronos.com/)
 * **Cosmos RESTful**
@@ -117,7 +117,7 @@ If you are sending large numbers of transactions from your backend, consider set
 * **EVM HTTP JSON RPC (Web3 compatible)**
   * [https://evm-t3.cronos.com/](https://evm-t3.cronos.com/)
 * **Block explorer**
-  * [https://explorer.cronos.com/testnet](https://explorer.cronos.com/testnet)
+  * [https://cronos-testnet.blockscout.com](https://cronos-testnet.blockscout.com)
 * **Tendermint RPC**
   * [https://rpc-t3.cronos.com/](https://rpc-t3.cronos.com/)
 * **Cosmos RESTful**

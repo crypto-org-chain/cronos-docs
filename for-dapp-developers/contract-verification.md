@@ -1,68 +1,70 @@
 # ⚖️ Contract Verification
 
-In order to enable users and fellow developers to do their own research, it is imperative that you publish your smart contract code on Cronos Explorer. This is called verifying your contracts.
+In order to enable users and fellow developers to do their own research, it is imperative that you publish your smart contract code on the Cronos Explorer ([Blockscout](https://blockscout.cronos.com/)). This is called verifying your contracts.
 
-The new Cronos Explorer supports smart contract verification either through the web interface or programmatically via Hardhat (we recommend to use Hardhat).
+Blockscout supports smart contract verification either through the web interface or programmatically via its API, Hardhat or Foundry (we recommend Hardhat or Foundry).
 
 
 
 #### **Contract Verification Via Explorer Interface:**
 
-For verification via the web interface, visit the following URLs:
+To verify a contract in the browser, open the **Verify & publish contract** page:
 
-* Mainnet: [https://explorer.cronos.com/verifyContract](https://explorer.cronos.com/verifyContract)
-* Testnet: [https://explorer.cronos.com/testnet/verifyContract](https://explorer.cronos.com/testnet/verifyContract)
+* Mainnet: [https://blockscout.cronos.com/contract-verification](https://blockscout.cronos.com/contract-verification)
+* Testnet: [https://cronos-testnet.blockscout.com/contract-verification](https://cronos-testnet.blockscout.com/contract-verification)
 
-After the contract verification is complete, the Cronos Explorer will display details about your smart contract code like shown below.
+Enter the contract address, choose a license (optional), then choose a verification method (compiler type) and fill in the details it asks for.
 
-<figure><img src="../.gitbook/assets/image (18).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/blockscout-verify-1-form.png" alt="Blockscout Verify and publish contract page"><figcaption></figcaption></figure>
+
+Once verified, your contract appears in the list of verified contracts:
+
+* Mainnet: [https://blockscout.cronos.com/verified-contracts](https://blockscout.cronos.com/verified-contracts)
+* Testnet: [https://cronos-testnet.blockscout.com/verified-contracts](https://cronos-testnet.blockscout.com/verified-contracts)
+
+<figure><img src="../.gitbook/assets/blockscout-verify-2-verified-contracts.png" alt="Verified contracts list on Blockscout"><figcaption></figcaption></figure>
+
+The **Contract** tab on the contract's page then shows its source code, compiler settings, ABI and constructor arguments, and lets users read from and write to the contract.
+
+<figure><img src="../.gitbook/assets/blockscout-verify-3-contract-details.png" alt="Verified contract details on Blockscout"><figcaption></figcaption></figure>
 
 #### Contract Verification Via Explorer API:
 
-[Cronos Explorer](https://explorer.cronos.com/) is powered by [Blockscout](https://github.com/blockscout/blockscout) and supports contract verification via the Blockscout Etherscan-compatible API. This allows you verify contracts programmatically as part of your deployment script, without using the UI.
+The [Cronos Explorer](https://blockscout.cronos.com/) is powered by [Blockscout](https://github.com/blockscout/blockscout) and supports contract verification via the Blockscout Etherscan-compatible API. This allows you to verify contracts programmatically as part of your deployment script, without using the UI. No API key is required for verification.
 
-**Step 1: Get an API key**
-
-An API key is required to use the verification API.
-
-1. Register an account at [Cronos Explorer Account Registration](https://explorer.cronos.com/register).
-2. Verify your email address.
-3. Sign in and go to your account dashboard.
-4. Click **My API Keys** to view your default API key, which is assigned automatically on registration.
-
-**Step 2: Prepare your contract details**
+**Step 1: Prepare your contract details**
 
 Before calling the API, gather the following from your deployment:
 
 * **Contract address**: the deployed contract address on Cronos EVM.
 * **Contract name**: the name of the contract (e.g. `MyContract`).
-* **Compiler version**: the version used to compile the contract (e.g. `0.8.23`).
+* **Compiler version**: the full compiler version used to compile the contract, including the commit hash (e.g. `v0.8.23+commit.f704f362`). You can find it in `artifacts/build-info/*.json` (`solcLongVersion`) for Hardhat projects.
 * **Constructor arguments**: ABI-encoded constructor arguments, if any.
 * **Standard JSON input**: the JSON input used to compile the contract. See the [Solidity documentation](https://docs.soliditylang.org/en/latest/using-the-compiler.html#input-description) for the format. For Hardhat projects, the Standard JSON input is in `artifacts/build-info/*.json`.
 
-**Step 3: Submit verification via API**
+**Step 2: Submit verification via API**
 
 **Endpoint**
 
 * Mainnet
 
 ```
-POST https://explorer-api.cronos.org/mainnet/api/v2?apikey={apikey}
+POST https://blockscout.cronos.com/api
 ```
 
 * Testnet
 
 ```
-POST https://explorer-api.cronos.org/testnet/api/v2?apikey={apikey}
+POST https://cronos-testnet.blockscout.com/api
 ```
 
 **Parameters**
 
 * `module` (required): set to `contract`.
 * `action` (required): set to `verifysourcecode`.
-* `contractname` (required): contract name.
+* `contractname` (required): contract name, or source path and name (e.g. `contracts/MyContract.sol:MyContract`).
 * `contractaddress` (required): deployed contract address.
-* `compilerversion` (required): compiler version (e.g. `0.8.23`).
+* `compilerversion` (required): full compiler version (e.g. `v0.8.23+commit.f704f362`).
 * `constructorArguments` (optional): ABI-encoded constructor arguments.
 * `codeformat` (required): set to `solidity-standard-json-input`.
 * `sourceCode` (required): the Standard JSON input as a string.
@@ -71,7 +73,7 @@ POST https://explorer-api.cronos.org/testnet/api/v2?apikey={apikey}
 
 {% code overflow="wrap" %}
 ```shell
-curl --location 'https://explorer-api.cronos.org/mainnet/api/v2?apikey={apikey}' \
+curl --location 'https://blockscout.cronos.com/api' \
  --header 'Content-Type: application/x-www-form-urlencoded' \
  --data-urlencode 'module=contract' \
  --data-urlencode 'action=verifysourcecode' \
@@ -98,7 +100,7 @@ A successful response returns a GUID for checking the verification status:
 
 {% code overflow="wrap" %}
 ```shell
-curl --request GET 'https://explorer-api.cronos.org/mainnet/api/v2?module=contract&action=checkverifystatus&guid={guid}&apikey={apikey}'
+curl --request GET 'https://blockscout.cronos.com/api?module=contract&action=checkverifystatus&guid={guid}'
 ```
 {% endcode %}
 
@@ -111,11 +113,11 @@ Possible responses:
 
 #### **Contract Verification Via Remix and Explorer:**
 
-For contracts developed in Remix, developers can follow the steps below to verify them on the Explorer:
+For contracts developed in Remix, follow the steps below to verify them on the Cronos Explorer:
 
-1. Compile the contract.
-2. Download the JSON file under `artifacts/build-info/` , and please ensure the file follows this [format](https://docs.soliditylang.org/en/latest/using-the-compiler.html#input-description).
-3. Go to the Explorer Contract Verifier introduced in the previous section, fill in the required information, upload the JSON file and verify it on Cronos Explorer.
+1. Compile and deploy the contract in Remix.
+2. Download the JSON file under `artifacts/build-info/`. The Standard JSON input is the `input` object in that file. Save it as its own `.json` file, and make sure it follows this [format](https://docs.soliditylang.org/en/latest/using-the-compiler.html#input-description). The same file's `solcLongVersion` field is the compiler version to select.
+3. Open the **Verify & publish contract** page ([Mainnet](https://blockscout.cronos.com/contract-verification) / [Testnet](https://cronos-testnet.blockscout.com/contract-verification)), enter the contract address, choose **Solidity (Standard JSON input)** as the verification method, select the compiler version, upload the JSON file and submit.
 
 #### **Contract Verification Via Foundry:**
 

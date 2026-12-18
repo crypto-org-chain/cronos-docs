@@ -69,7 +69,7 @@ Code repository: [Github](https://github.com/crypto-org-chain/cronos)
 * [List of Dapps](https://cronos.com/network/#network-apps)
 * [DeFi ecosystem on Defillama](https://defillama.com/chain/Cronos)
 * [Dappradar](https://dappradar.com/rankings/protocol/cronos)
-* [Block explorer](https://explorer.cronos.com)
+* [Block explorer](https://blockscout.cronos.com)
 
 **Ambassador application form**
 

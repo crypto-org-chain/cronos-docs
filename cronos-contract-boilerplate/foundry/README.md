@@ -36,9 +36,8 @@ source .env
 ```
 
 - `PRIVATE_KEY` - private key of the deployment wallet (needs CRO for gas).
-- `CRONOS_EXPLORER_MAINNET_API_KEY` / `CRONOS_EXPLORER_TESTNET_API_KEY` - explorer API keys for verification.
 
-See the [Cronos Explorer API documentation](https://docs.cronos.com/block-explorers/block-explorer-and-api-keys) for how to get an API key.
+No explorer API key is needed: contracts are verified on the [Cronos Explorer (Blockscout)](https://blockscout.cronos.com), which does not require one.
 
 ## Build and test
 
@@ -62,8 +61,8 @@ Swap `cronos_testnet` for `cronos_mainnet` to deploy to mainnet.
 ```bash
 forge verify-contract <ADDRESS> src/MyERC20.sol:MyERC20 \
   --chain-id 338 \
-  --verifier-url https://explorer-api.cronos.org/testnet/api/v2 \
-  --etherscan-api-key $CRONOS_EXPLORER_TESTNET_API_KEY \
+  --verifier blockscout \
+  --verifier-url https://cronos-testnet.blockscout.com/api/ \
   --constructor-args $(cast abi-encode "constructor(string,string)" "My token name" "My token symbol")
 ```
 
@@ -73,4 +72,4 @@ forge verify-contract <ADDRESS> src/MyERC20.sol:MyERC20 \
 --constructor-args $(cast abi-encode "constructor(string)" "https://example.com/api/token/{id}.json")
 ```
 
-For mainnet use `--chain-id 25`, `--verifier-url https://explorer-api.cronos.org/mainnet/api/v2` and `$CRONOS_EXPLORER_MAINNET_API_KEY`.
+For mainnet use `--chain-id 25` and `--verifier-url https://blockscout.cronos.com/api/`.

@@ -8,7 +8,7 @@ A | [B](technical-glossary.md#b) | [C](technical-glossary.md#c) | [D](technical-
 
 **Block Explorer**
 
-An application that allows a user to explore the different blocks on a blockchain. It has a record of all the transactions in each block and is often made public to increase blockchain visibility and transparency. Here are our explorers: [Cronos Explorer](https://explorer.cronos.com/) and [Cronos Testnet Explorer](https://explorer.cronos.com/testnet).
+An application that allows a user to explore the different blocks on a blockchain. It has a record of all the transactions in each block and is often made public to increase blockchain visibility and transparency. Here are our explorers: [Cronos Explorer](https://blockscout.cronos.com/) and [Cronos Testnet Explorer](https://cronos-testnet.blockscout.com).
 
 **Bonded (staking state)**
 

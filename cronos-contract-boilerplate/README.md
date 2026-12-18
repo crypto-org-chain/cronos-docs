@@ -38,9 +38,9 @@ None of them need RPC access, a funded wallet or a `.env` file.
 
 | Network | Chain ID | RPC | Explorer |
 | --- | --- | --- | --- |
-| Mainnet | 25 | https://evm.cronos.com/ | https://explorer.cronos.com |
-| Testnet | 338 | https://evm-t3.cronos.com/ | https://explorer.cronos.com/testnet |
+| Mainnet | 25 | https://evm.cronos.com/ | https://blockscout.cronos.com |
+| Testnet | 338 | https://evm-t3.cronos.com/ | https://cronos-testnet.blockscout.com |
 
 ## Verification
 
-Both Hardhat and Foundry verify programmatically against the Cronos Explorer API. The API key is passed either inside the explorer apiUrl (Hardhat) or with `--etherscan-api-key` (Foundry). See the [Cronos Explorer API documentation](https://explorer-api-doc.cronos.org/testnet/) for how to get a key.
+Both Hardhat and Foundry verify programmatically against the Cronos Explorer ([Blockscout](https://blockscout.cronos.com)) Etherscan-compatible API at `https://blockscout.cronos.com/api` (mainnet) and `https://cronos-testnet.blockscout.com/api` (testnet). No API key is needed.

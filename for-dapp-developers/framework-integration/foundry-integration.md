@@ -12,7 +12,6 @@ description: >-
 
 * A wallet private key: With a small amount of CRO to pay for gas fees. (For testnet TCRO, use the faucet at[ https://faucet.cronos.com/](https://faucet.cronos.com/).)
 * An RPC endpoint: See details [here](../../introduction/introduction.md).
-* A Cronos Explorer API key, see how to obtain it [here](../block-explorer-and-api-keys.md#creating-account-and-getting-api-key-cronos-explorer).
 
 ### Step 1. Install Foundry
 
@@ -78,8 +77,6 @@ Create a `.env` file in the project root:
 
 ```
 PRIVATE_KEY=your_private_key_here
-CRONOS_EXPLORER_API_KEY_MAINNET=your_mainnet_api_key_here
-CRONOS_EXPLORER_API_KEY_TESTNET=your_testnet_api_key_here
 ```
 
 Then load it before running any scripts:
@@ -87,8 +84,6 @@ Then load it before running any scripts:
 ```bash
 source .env
 ```
-
-Check how to get a Cronos Explorer API key [here](../block-explorer-and-api-keys.md#creating-account-and-getting-api-key-cronos-explorer).
 
 {% hint style="danger" %}
 Never commit your `.env` file to version control. Add it to `.gitignore` to keep your private key safe.
@@ -100,7 +95,7 @@ Never commit your `.env` file to version control. Add it to `.gitignore` to keep
 
 ### Step 5. Configure Cronos
 
-Set the compiler, both RPC aliases and both verification endpoints in `foundry.toml` , example config:
+Set the compiler and both RPC aliases in `foundry.toml` , example config:
 
 {% code title="foundry.toml" lineNumbers="true" %}
 ```toml
@@ -119,16 +114,14 @@ remappings = ["@openzeppelin/=lib/openzeppelin-contracts/"]
 cronos_mainnet = "https://evm.cronos.com/"
 cronos_testnet = "https://evm-t3.cronos.com/"
 
-# Cronos Explorer verification endpoints.
-# The API key is passed on the command line with --etherscan-api-key.
-[etherscan]
-cronos_mainnet = { key = "${CRONOS_EXPLORER_MAINNET_API_KEY}", chain = 25, url = "https://explorer-api.cronos.org/mainnet/api/v2" }
-cronos_testnet = { key = "${CRONOS_EXPLORER_TESTNET_API_KEY}", chain = 338, url = "https://explorer-api.cronos.org/testnet/api/v2" }
+# Contracts are verified on the Cronos Explorer (Blockscout) with
+# --verifier blockscout --verifier-url https://blockscout.cronos.com/api/ (mainnet)
+# or https://cronos-testnet.blockscout.com/api/ (testnet). No API key is needed.
 ```
 {% endcode %}
 
 {% hint style="info" %}
-Foundry has no `gasPrice` config field, instead it reads the gas price from the node via `eth_gasPrice`, which is correct on Cronos. If a transaction stalls, override it explicitly with `--gas-price 10100000000000` (10,100 gwei) — check the current level at [explorer.cronos.com/charts](https://explorer.cronos.com/charts).
+Foundry has no `gasPrice` config field, instead it reads the gas price from the node via `eth_gasPrice`, which is correct on Cronos. If a transaction stalls, override it explicitly with `--gas-price 10100000000000` (10,100 gwei) — check the current level at [blockscout.cronos.com/stats](https://blockscout.cronos.com/stats).
 {% endhint %}
 
 ### Step 6. Compile
@@ -164,8 +157,8 @@ Run `forge verify-contract` after deployment:
 ```bash
 forge verify-contract <ADDRESS> src/Counter.sol:Counter \
   --chain-id 338 \
-  --verifier-url https://explorer-api.cronos.org/testnet/api/v2 \
-  --etherscan-api-key YOUR_CRONOS_EXPLORER_TESTNET_API_KEY \
+  --verifier blockscout \
+  --verifier-url https://cronos-testnet.blockscout.com/api/
 ```
 
 For contracts that take parameters in contructor, add `--constructor-args` and `cast abi-encode`. For example, the verification command for an ERC20 token that takes `name` and `symbol` as constructor parameters will look like:
@@ -173,7 +166,7 @@ For contracts that take parameters in contructor, add `--constructor-args` and `
 ```bash
 forge verify-contract <ADDRESS> src/MyERC20.sol:MyERC20 \
   --chain-id 338 \
-  --verifier-url https://explorer-api.cronos.org/testnet/api/v2 \
-  --etherscan-api-key $CRONOS_EXPLORER_TESTNET_API_KEY \
+  --verifier blockscout \
+  --verifier-url https://cronos-testnet.blockscout.com/api/ \
   --constructor-args $(cast abi-encode "constructor(string,string)" "My token name" "My token symbol")
 ```

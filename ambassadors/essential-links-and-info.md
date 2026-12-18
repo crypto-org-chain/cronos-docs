@@ -16,9 +16,9 @@
 
 * Ult official website: Ult.trade - product entry point
 * Network website: [cronos.com](http://cronos.com/) - ecosystem
-* Cronos Explorer (official): [explorer.cronos.com](http://explorer.cronos.com)
-* Apps on Cronos: [https://cronos.com/ecosystem/](https://cronos.com/ecosystem/)
-* [Cronos POS Explorer](https://cronos-pos.org/explorer/)
+* Cronos Explorer (official): [blockscout.cronos.com](https://blockscout.cronos.com)
+* Apps on Cronos: [https://cronos.com/network/](https://cronos.com/network/)
+* [Cronos POS Explorer (Mintscan)](https://www.mintscan.io/crypto-org)
 * [GitHub](https://github.com/crypto-org-chain)
 
 _Tip: Link to these pages in your threads, workshops, and meetups instead of copying the content - it helps keep information accurate and up to date._

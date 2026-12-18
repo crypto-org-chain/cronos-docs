@@ -66,7 +66,7 @@ A green checkmark confirms the compilation succeeded. Errors and warnings will a
 
 ### Step 6. Check on Cronos Explorer
 
-Copy the contract address from Remix and look it up on[ Cronos Explorer](https://explorer.cronos.com/) to confirm the deployment, view transactions, and inspect contract state.
+Copy the contract address from Remix and look it up on[ Cronos Explorer](https://blockscout.cronos.com/) to confirm the deployment, view transactions, and inspect contract state.
 
 ### Step 7. Interact with your contract
 
