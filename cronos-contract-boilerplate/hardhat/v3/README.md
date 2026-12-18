@@ -20,11 +20,9 @@ Store your secretes with keystore:
 
 ```bash
 npx hardhat keystore set PRIVATE_KEY
-npx hardhat keystore set CRONOS_EXPLORER_TESTNET_API_KEY
-npx hardhat keystore set CRONOS_EXPLORER_MAINNET_API_KEY
 ```
 
-See the [Cronos Explorer API documentation](https://docs.cronos.com/block-explorers/block-explorer-and-api-keys) for how to get an API key.
+No explorer API key is needed: contracts are verified on the [Cronos Explorer (Blockscout)](https://blockscout.cronos.com), which does not require one.
 
 ## Build and test
 
@@ -49,10 +47,10 @@ Swap `cronosTestnet` for `cronos` to deploy to mainnet.
 
 ## Verify
 
-The Cronos Explorer API expects the API key inside the apiUrl, which is already wired up in the `chainDescriptors` block of `hardhat.config.ts`:
+The Cronos Explorer (Blockscout) endpoints are already wired up in the `chainDescriptors` block of `hardhat.config.ts`:
 
 ```bash
 npx hardhat verify --network cronosTestnet <ADDRESS> "My token name" "My token symbol"
 ```
 
-For `MyERC721` pass no constructor arguments, and for `MyERC1155` pass the metadata URI. Once done, the contract shows as verified on the [Cronos Explorer](https://explorer.cronos.com).
+For `MyERC721` pass no constructor arguments, and for `MyERC1155` pass the metadata URI. Once done, the contract shows as verified on the [Cronos Explorer](https://blockscout.cronos.com).

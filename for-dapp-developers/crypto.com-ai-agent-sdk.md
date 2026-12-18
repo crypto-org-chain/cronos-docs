@@ -41,20 +41,15 @@ Our AI agent product is revolutionizing the way we interact with blockchain tech
 4. _**Content Monetization**_\
    Our AI agent product also enables developers to extend their current AI functionalities to include blockchain features. Imagine being able to embed crypto payments into shopping, travel services, subscriptions, and more. For instance, a travel booking platform could use our AI agent to accept cryptocurrency payments and automatically convert them into fiat currency, streamlining the booking process for users.
 
-These are just a few examples of the many exciting use cases our AI agent product makes possible. By harnessing the power of AI-driven blockchain interactions, developers can build innovative applications that simplify complex blockchain actions and unlock new possibilities for users.\
-\\
+These are just a few examples of the many exciting use cases our AI agent product makes possible. By harnessing the power of AI-driven blockchain interactions, developers can build innovative applications that simplify complex blockchain actions and unlock new possibilities for users.
 
 ## Cronos EVM Networks Resources
-
-### Explorer API keys
-
-Explorer API keys for the Cronos EVM Chain is required to query block chain data, kindly follow the following instruction to obtain the API key for: [API key for Cronos EVM](https://docs.cronos.com/block-explorers/block-explorer-and-api-keys)
 
 ### Cronos EVM Mainnet URLs <a href="#cronos-zkevm-sepolia-testnet-urls" id="cronos-zkevm-sepolia-testnet-urls"></a>
 
 * Chain ID: `25`
 * JSON RPC AP&#x49;**:** [https://evm.cronos.com](https://evm.cronos.com)
-* Block explore&#x72;**:** [https://explorer.cronos.com/](https://explorer.cronos.com/)
+* Block explore&#x72;**:** [https://blockscout.cronos.com/](https://blockscout.cronos.com/)
 
 ***
 
@@ -62,7 +57,7 @@ Explorer API keys for the Cronos EVM Chain is required to query block chain data
 
 * Chain ID: `338`
 * JSON RPC API: [https://evm-t3.cronos.com/](https://evm-t3.cronos.com/)
-* Block explore&#x72;**:** [https://explorer.cronos.com/testnet](https://explorer.cronos.com/testnet)
+* Block explore&#x72;**:** [https://cronos-testnet.blockscout.com](https://cronos-testnet.blockscout.com)
 
 ### Get Started
 

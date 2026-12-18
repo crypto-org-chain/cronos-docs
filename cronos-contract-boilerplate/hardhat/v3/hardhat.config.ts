@@ -46,34 +46,29 @@ export default defineConfig({
         25: {
             name: "cronos",
             blockExplorers: {
-                etherscan: {
+                blockscout: {
                     name: "Cronos Explorer",
-                    url: "https://explorer.cronos.com",
-                    apiUrl:
-                        "https://explorer-api.cronos.org/mainnet/api/v2",
+                    url: "https://blockscout.cronos.com",
+                    apiUrl: "https://blockscout.cronos.com/api",
                 },
             },
         },
         338: {
             name: "cronosTestnet",
             blockExplorers: {
-                etherscan: {
+                blockscout: {
                     name: "Cronos Explorer Testnet",
-                    url: "https://explorer.cronos.com/testnet",
-                    apiUrl: "https://explorer-api.cronos.org/testnet/api/v2",
+                    url: "https://cronos-testnet.blockscout.com",
+                    apiUrl: "https://cronos-testnet.blockscout.com/api",
                 },
             },
         },
     },
     verify: {
-        etherscan: {
-            apiKey: networkArg === "cronos"
-                ? configVariable("CRONOS_EXPLORER_MAINNET_API_KEY") ?? ""
-                : networkArg === "cronosTestnet"
-                    ? configVariable("CRONOS_EXPLORER_TESTNET_API_KEY") ?? ""
-                    : "",
-        },
         blockscout: {
+            enabled: true,
+        },
+        etherscan: {
             enabled: false,
         },
         sourcify: {

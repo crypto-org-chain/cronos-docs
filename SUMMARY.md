@@ -130,7 +130,7 @@
 hidden: true
 ```
 
-* [Cronos Explorer](https://explorer.cronos.com)
+* [Cronos Explorer](https://blockscout.cronos.com)
 
 ## CRONOS CHAIN PROTOCOL
 

@@ -41,7 +41,7 @@ contract MinerReader {
 
 **Via Cronos Explorer**
 
-The coinbase address for any block is shown on [Cronos Explorer](https://explorer.cronos.com/) under the `Validator` field on the block detail page. For example: https://explorer.cronos.com/block/81008315
+The coinbase address for any block is shown on [Cronos Explorer](https://blockscout.cronos.com/) in the `Miner` field on the block detail page. For example: https://blockscout.cronos.com/block/81008315
 
 **Via JSON-RPC**
 

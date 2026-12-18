@@ -154,7 +154,7 @@ module.exports = {
 {% endhint %}
 
 {% hint style="info" %}
-**`gasPrice: 10100000000000`** is 10,100 gwei. If your transactions stall, check [explorer.cronos.com/charts](https://explorer.cronos.com/charts) and raise the value.
+**`gasPrice: 10100000000000`** is 10,100 gwei. If your transactions stall, check [blockscout.cronos.com/stats](https://blockscout.cronos.com/stats) and raise the value.
 {% endhint %}
 
 #### Why this page pins older versions
@@ -245,7 +245,7 @@ npx truffle migrate --network cronosTestnet
 Swap `cronosTestnet` for `cronos` to deploy to mainnet. To run a single migration, add `-f 1 --to 1`.
 
 {% hint style="success" %}
-Deployed contracts show up immediately at `https://explorer.cronos.com/testnet/address/<ADDRESS>`, but only as bytecode until you verify them.
+Deployed contracts show up immediately at `https://cronos-testnet.blockscout.com/address/<ADDRESS>`, but only as bytecode until you verify them.
 {% endhint %}
 
 ### Next: verify

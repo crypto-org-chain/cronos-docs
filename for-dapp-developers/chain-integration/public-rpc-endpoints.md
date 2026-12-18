@@ -31,7 +31,7 @@ If you are sending large numbers of transactions from your backend, consider set
 * **EVM HTTP JSON RPC (Web3 compatible)**
   * [https://evm.cronos.com/](https://evm.cronos.com/)
 * **Block explorer**
-  * [https://explorer.cronos.com/](https://explorer.cronos.com/)
+  * [https://blockscout.cronos.com/](https://blockscout.cronos.com/)
 * **Tendermint RPC**
   * [https://rpc.cronos.com/](https://rpc.cronos.com/)
 * **Cosmos RESTful**
@@ -46,7 +46,7 @@ If you are sending large numbers of transactions from your backend, consider set
 * **EVM HTTP JSON RPC (Web3 compatible)**
   * [https://evm-t3.cronos.com/](https://evm-t3.cronos.com/)
 * **Block explorer**
-  * [https://explorer.cronos.com/testnet](https://explorer.cronos.com/testnet)
+  * [https://cronos-testnet.blockscout.com](https://cronos-testnet.blockscout.com)
 * **Tendermint RPC**
   * [https://rpc-t3.cronos.com/](https://rpc-t3.cronos.com/)
 * **Cosmos RESTful**

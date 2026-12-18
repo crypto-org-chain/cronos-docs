@@ -173,8 +173,8 @@ This [package](https://github.com/pyth-network/pyth-examples/tree/main/lazer/evm
 
 #### Pyth Pro Contract Addresses
 
-* Mainnet: [0xACeA761c27A909d4D3895128EBe6370FDE2dF481](https://explorer.cronos.com/address/0xACeA761c27A909d4D3895128EBe6370FDE2dF481)
-* Testnet: [0xACeA761c27A909d4D3895128EBe6370FDE2dF481](https://explorer.cronos.com/testnet/address/0xACeA761c27A909d4D3895128EBe6370FDE2dF481)
+* Mainnet: [0xACeA761c27A909d4D3895128EBe6370FDE2dF481](https://blockscout.cronos.com/address/0xACeA761c27A909d4D3895128EBe6370FDE2dF481)
+* Testnet: [0xACeA761c27A909d4D3895128EBe6370FDE2dF481](https://cronos-testnet.blockscout.com/address/0xACeA761c27A909d4D3895128EBe6370FDE2dF481)
 
 ## Using Pyth as a PUSH Oracle
 
